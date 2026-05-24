@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14 Meses 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#C41E3A;--deep:#7B0000;--gold:#D4AF37;--cream:#FFF8F0;--bg:#0D0005}
+
+html,body{
+  width:100%;min-height:100vh;background:var(--bg);
+  overflow-x:hidden;overflow-y:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  padding:1.2rem 0 1.8rem
+}
+
+/* ── Floating hearts ── */
+.fh{
+  position:fixed;pointer-events:none;
+  animation:floatUp var(--d,8s) var(--dl,0s) linear infinite;
+  opacity:0;left:var(--x,50%);bottom:-10%;
+  color:rgba(220,100,130,.38);font-size:.75rem
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0);opacity:0}8%{opacity:.35}
+  92%{opacity:.2}100%{transform:translateY(-108vh) rotate(540deg);opacity:0}
+}
+
+/* ── Background comet ── */
+.bgc{position:fixed;pointer-events:none;z-index:1;animation:bgcFly 13s linear infinite 1s}
+@keyframes bgcFly{
+  0%  {transform:translate(110vw,8vh)  rotate(202deg);opacity:0}
+  5%  {opacity:1}88%{opacity:.82}
+  100%{transform:translate(-30vw,72vh) rotate(202deg);opacity:0}
+}
+
+/* ── Title ── */
+.title-area{text-align:center;margin-bottom:1rem;opacity:0;animation:fid .8s ease forwards .3s}
+.t-main{font-family:'Dancing Script',cursive;color:var(--gold);font-size:1.9rem;text-shadow:0 0 35px rgba(212,175,55,.45)}
+.t-sub{color:rgba(212,175,55,.45);font-size:.82rem;font-style:italic;letter-spacing:.28em;text-transform:uppercase;margin-top:.2rem}
+@keyframes fid{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Scene ── */
+.scene{display:flex;flex-direction:column;align-items:center;opacity:0;animation:fiu .9s ease forwards .7s}
+@keyframes fiu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Box ── */
+.box-wrap{
+  position:relative;width:500px;height:480px;
+  cursor:pointer;user-select:none;
+  filter:drop-shadow(0 18px 46px rgba(196,30,58,.55));
+  transition:filter .3s
+}
+.box-wrap:hover:not(.opened){filter:drop-shadow(0 24px 62px rgba(212,30,58,.78))}
+.layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#boxLid{
+  z-index:20;
+  transition:transform .88s cubic-bezier(.4,0,.2,1),opacity .65s ease .1s;
+  transform-origin:250px 115px
+}
+.opened #boxLid{transform:translateY(-120%) rotate(-7deg) scale(.93);opacity:0;pointer-events:none}
+
+/* ── Contents (heart clip) ── */
+.contents{
+  position:absolute;inset:0;overflow:hidden;z-index:5;
+  clip-path:path('M 250 150 C 250 127,217 105,179 105 C 109 105,61 172,61 217 C 61 285,156 339,250 398 C 344 339,439 285,439 217 C 439 172,391 105,321 105 C 283 105,250 127,250 150 Z')
+}
+.ci{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease .6s}
+.opened .ci{opacity:1;pointer-events:auto}
+
+/* ═══════════════════════════
+   PHOTO STACK + NAV BUTTONS
+═══════════════════════════ */
+.photo-stack{
+  position:absolute;left:84px;top:152px;
+  width:170px;height:150px;
+  cursor:pointer
+}
+.pcard{
+  position:absolute;
+  width:162px;height:132px;border-radius:6px;
+  background:linear-gradient(135deg,#3a1520,#5a2535);
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;color:rgba(212,175,55,.45);
+  overflow:hidden;
+  /* smooth transition for navigating between photos */
+  transition:transform .42s cubic-bezier(.4,0,.2,1),
+             opacity   .42s ease,
+             z-index   0s
+}
+.pcard img{width:100%;height:100%;object-fit:cover}
+
+/* Navigation arrows */
+.nav-btn{
+  position:absolute;top:50%;
+  transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(13,0,5,.6);
+  border:1.5px solid rgba(212,175,55,.55);
+  color:var(--gold);
+  font-size:1.35rem;line-height:1;
+  cursor:pointer;z-index:20;
+  display:flex;align-items:center;justify-content:center;
+  padding:0;
+  transition:background .2s,border-color .2s,transform .15s;
+  font-family:Georgia,serif
+}
+.nav-btn:hover{background:rgba(13,0,5,.9);border-color:rgba(212,175,55,.95)}
+.nav-btn:active{transform:translateY(-50%) scale(.88)}
+.nav-prev{left:4px}
+.nav-next{right:4px}
+
+/* Counter + hint */
+.stack-ctr{
+  position:absolute;bottom:-22px;right:2px;
+  font-size:.68rem;font-style:italic;color:rgba(120,60,40,.55);pointer-events:none
+}
+.stack-tap{
+  position:absolute;bottom:-22px;left:0;
+  font-size:.68rem;font-style:italic;color:rgba(120,60,40,.4);
+  pointer-events:none;animation:blk 2.5s ease-in-out infinite
+}
+
+/* ── Other items ── */
+.item{position:absolute;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.item:hover{transform:scale(1.09);filter:brightness(1.1)}
+
+/* ── Inner comet ── */
+@keyframes cf{
+  0%  {transform:translate(-90px,138px) rotate(3.8deg);opacity:0}7%{opacity:1}
+  88%{opacity:1}100%{transform:translate(545px,178px) rotate(3.8deg);opacity:0}
+}
+.cg{animation:cf 5.5s linear infinite}
+
+/* ── Date + hearts ── */
+.date-area{
+  display:flex;align-items:center;gap:.65rem;margin-top:.9rem;
+  opacity:0;animation:fid .8s ease forwards 1.4s
+}
+.date-txt{font-family:'Dancing Script',cursive;color:var(--gold);font-size:2.1rem;text-shadow:0 0 28px rgba(212,175,55,.45)}
+.hd{animation:hpulse 2s ease-in-out infinite}
+.hd-s{font-size:.85rem;color:rgba(196,30,58,.55)}
+.hd-l{font-size:1.15rem;color:rgba(212,175,55,.65);animation-delay:.4s}
+@keyframes hpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.38)}}
+
+/* ── Timer ── */
+.timer-area{text-align:center;margin-top:.55rem;opacity:0;animation:fid .8s ease forwards 1.8s}
+.timer-nums{font-family:'Dancing Script',cursive;color:rgba(212,175,55,.82);font-size:1.05rem;letter-spacing:.03em}
+.timer-suffix{display:block;font-style:italic;font-size:.88rem;color:rgba(212,175,55,.5);letter-spacing:.08em;margin-top:.1rem}
+
+/* ── Hint ── */
+.hint{margin-top:.45rem;color:rgba(212,175,55,.38);font-style:italic;font-size:.85rem;letter-spacing:.15em;animation:blk 2.5s ease-in-out infinite;transition:opacity .4s}
+@keyframes blk{0%,100%{opacity:.38}50%{opacity:.12}}
+
+/* ── Backdrops ── */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
+.backdrop.show{opacity:1;pointer-events:auto}
+
+/* ── Desc card ── */
+.desc-card{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(.82);
+  z-index:91;background:var(--cream);
+  border:2px solid var(--gold);border-radius:10px;
+  padding:1.4rem 1.6rem;width:310px;
+  max-height:82vh;overflow-y:auto;
+  opacity:0;pointer-events:none;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 20px 60px rgba(0,0,0,.55)
+}
+.desc-card.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.mcls{position:absolute;top:.5rem;right:.75rem;background:none;border:none;font-size:1.35rem;color:var(--deep);cursor:pointer;opacity:.5;transition:opacity .15s;line-height:1}
+.mcls:hover{opacity:1}
+.dimg{width:100%;height:165px;background:linear-gradient(135deg,#3a1520,#5a2535);border-radius:7px;margin-bottom:.9rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem;overflow:hidden;border:1px solid rgba(212,175,55,.35)}
+.dimg img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.desc-card h3{font-family:'Dancing Script',cursive;color:var(--deep);font-size:1.25rem;margin-bottom:.5rem}
+.desc-card p{color:#4a2030;font-size:.93rem;line-height:1.72;font-style:italic}
+
+/* ── Letter modal ── */
+.letter-modal{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(.82);
+  z-index:91;background:#FFFDF5;
+  border:1px solid rgba(212,175,55,.4);border-radius:6px;
+  padding:2rem 1.8rem;width:360px;
+  max-height:78vh;overflow-y:auto;
+  opacity:0;pointer-events:none;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 20px 60px rgba(0,0,0,.55)
+}
+.letter-modal.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.letter-modal h3{font-family:'Dancing Script',cursive;color:var(--deep);font-size:1.45rem;text-align:center;margin-bottom:1.1rem}
+.letter-modal p{color:#4a2030;font-size:.97rem;line-height:1.9;font-style:italic;text-align:center;margin-bottom:.8rem}
+.letter-modal .final{font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--red);letter-spacing:.03em;margin-top:.4rem;font-style:normal}
+.letter-modal .sign{margin-top:1rem;font-size:.82rem;color:rgba(120,60,40,.4);text-align:right;font-style:italic}
+
+@media(max-width:540px){
+  .box-wrap{width:340px;height:326px}
+  .t-main{font-size:1.45rem}.date-txt{font-size:1.6rem}
+  .letter-modal,.desc-card{width:88vw}
+}
+@media(max-height:720px){
+  .box-wrap{transform:scale(.82);transform-origin:center top;margin-bottom:-86px}
+}
+</style>
+</head>
+<body>
+
+<div id="hc"></div>
+
+<!-- Background comet -->
+<div class="bgc">
+  <svg width="360" height="36" viewBox="0 0 360 36" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgt" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="rgba(190,215,255,0)"/>
+        <stop offset="100%" stop-color="rgba(210,228,255,.85)"/>
+      </linearGradient>
+    </defs>
+    <line x1="0" y1="18" x2="320" y2="18" stroke="url(#bgt)" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="70" y1="18" x2="320" y2="18" stroke="rgba(190,215,255,.14)" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="325" cy="18" r="13" fill="rgba(200,222,255,.1)"/>
+    <circle cx="325" cy="18" r="8"  fill="rgba(220,238,255,.3)"/>
+    <circle cx="325" cy="18" r="4.2" fill="rgba(255,255,248,.94)">
+      <animate attributeName="r" values="3.8;5.2;3.8" dur=".9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="294" cy="15" r="1.9" fill="rgba(200,225,255,.62)"/>
+    <circle cx="268" cy="20" r="1.3" fill="rgba(200,225,255,.42)"/>
+    <circle cx="240" cy="16" r="1"   fill="rgba(200,225,255,.3)"/>
+  </svg>
+</div>
+
+<!-- Title -->
+<div class="title-area">
+  <div class="t-main">Para vos, con todo mi amor ♡</div>
+  <div class="t-sub">14 meses juntos</div>
+</div>
+
+<!-- SCENE -->
+<div class="scene">
+<div class="box-wrap" id="bw">
+
+  <!-- LAYER 1: Interior/body -->
+  <svg class="layer" viewBox="0 0 500 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="ins" cx="50%" cy="45%" r="60%">
+        <stop offset="0%"   stop-color="#FFF8F0"/>
+        <stop offset="78%"  stop-color="#F5D9B8"/>
+        <stop offset="100%" stop-color="#E8BF8A"/>
+      </radialGradient>
+      <pattern id="dp" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+        <circle cx="9" cy="9" r="1.1" fill="rgba(180,120,80,.12)"/>
+      </pattern>
+    </defs>
+    <path transform="translate(4,5)"
+      d="M 250 150 C 250 127,217 105,179 105 C 109 105,61 172,61 217
+         C 61 285,156 339,250 398 C 344 339,439 285,439 217
+         C 439 172,391 105,321 105 C 283 105,250 127,250 150 Z"
+      fill="rgba(0,0,0,.22)"/>
+    <path d="M 250 150 C 250 127,217 105,179 105 C 109 105,61 172,61 217
+             C 61 285,156 339,250 398 C 344 339,439 285,439 217
+             C 439 172,391 105,321 105 C 283 105,250 127,250 150 Z"
+          fill="url(#ins)"/>
+    <path d="M 250 150 C 250 127,217 105,179 105 C 109 105,61 172,61 217
+             C 61 285,156 339,250 398 C 344 339,439 285,439 217
+             C 439 172,391 105,321 105 C 283 105,250 127,250 150 Z"
+          fill="url(#dp)"/>
+    <path d="M 250 150 C 250 127,217 105,179 105 C 109 105,61 172,61 217
+             C 61 285,156 339,250 398 C 344 339,439 285,439 217
+             C 439 172,391 105,321 105 C 283 105,250 127,250 150 Z"
+          fill="none" stroke="#D4AF37" stroke-width="2.5" opacity=".9"/>
+  </svg>
+
+  <!-- LAYER 2: Contents -->
+  <div class="contents">
+   <div class="ci" id="ci">
+
+    <!-- Inner comet -->
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible"
+         viewBox="0 0 500 480" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ct" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="rgba(255,245,100,0)"/>
+          <stop offset="100%" stop-color="rgba(255,245,180,.9)"/>
+        </linearGradient>
+      </defs>
+      <g class="cg">
+        <line x1="-65" y1="0" x2="4" y2="0" stroke="url(#ct)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="4" cy="0" r="5" fill="#FFFDE7">
+          <animate attributeName="r" values="4.5;6.5;4.5" dur="1.1s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="4" cy="0" r="9" fill="rgba(255,253,230,.25)">
+          <animate attributeName="r" values="8;12;8" dur="1.1s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="-13" cy="-2.5" r="1.7" fill="#FFD700" opacity=".7"/>
+        <circle cx="-24" cy="2"    r="1.2" fill="#FFF9C4" opacity=".5"/>
+        <circle cx="-36" cy="-1"   r=".8"  fill="#FFD700" opacity=".3"/>
+      </g>
+    </svg>
+
+    <!-- ══ PHOTO STACK WITH < > NAVIGATION ══ -->
+    <div class="photo-stack" id="photoStack" onclick="showDesc(event)">
+
+      <!-- 4 photo cards — positions managed by JS -->
+      <div class="pcard" id="pc0"><img src="foto1.jpg" alt="Foto 1"></div>
+      <div class="pcard" id="pc1"><img src="foto2.jpg" alt="Foto 2"></div>
+      <div class="pcard" id="pc2"><img src="foto3.jpg" alt="Foto 3"></div>
+      <div class="pcard" id="pc3"><img src="foto4.jpg" alt="Foto 4"></div>
+
+      <!-- Navigation arrows -->
+      <button class="nav-btn nav-prev" onclick="prevPhoto(event)" title="Anterior">&#8249;</button>
+      <button class="nav-btn nav-next" onclick="nextPhoto(event)" title="Siguiente">&#8250;</button>
+
+      <!-- Hints -->
+      <div class="stack-tap">tap foto para leer ♡</div>
+      <div class="stack-ctr" id="stackCtr">1 / 4</div>
+    </div>
+
+    <!-- Alfajor -->
+    <div class="item" style="left:306px;top:163px" onclick="showAlfajor()">
+      <svg width="90" height="94" viewBox="0 0 90 94" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="87" rx="32" ry="7" fill="rgba(0,0,0,.15)"/>
+        <ellipse cx="45" cy="76" rx="33" ry="10.5" fill="#F5E0C0"/>
+        <ellipse cx="45" cy="76" rx="33" ry="10.5" fill="none" stroke="#D4B070" stroke-width="1.2"/>
+        <rect x="12" y="58" width="66" height="15" fill="#B8712A"/>
+        <rect x="12" y="58" width="66" height="4"  fill="#CF8A40" opacity=".6"/>
+        <ellipse cx="45" cy="58" rx="33" ry="10.5" fill="#F5E0C0"/>
+        <ellipse cx="45" cy="58" rx="33" ry="10.5" fill="none" stroke="#D4B070" stroke-width="1.2"/>
+        <ellipse cx="45" cy="55" rx="27" ry="7.5"  fill="rgba(255,255,255,.35)"/>
+        <ellipse cx="45" cy="58" rx="30" ry="9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-dasharray="2 3"/>
+        <text x="45" y="98" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="9" fill="rgba(120,60,40,.6)" font-style="italic">alfajor</text>
+      </svg>
+    </div>
+
+    <!-- Carta -->
+    <div class="item" style="left:306px;top:278px" onclick="showLetter()">
+      <svg width="90" height="82" viewBox="0 0 90 82" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="6" width="80" height="58" rx="4" fill="#FFF5E0" stroke="#D4AF37" stroke-width="1.5"/>
+        <line x1="16" y1="32" x2="74" y2="32" stroke="rgba(180,120,80,.25)" stroke-width="1"/>
+        <line x1="16" y1="40" x2="74" y2="40" stroke="rgba(180,120,80,.25)" stroke-width="1"/>
+        <line x1="16" y1="48" x2="58" y2="48" stroke="rgba(180,120,80,.25)" stroke-width="1"/>
+        <polyline points="5,6 45,42 85,6" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+        <line x1="5"  y1="64" x2="45" y2="42" stroke="#D4C090" stroke-width="1"/>
+        <line x1="85" y1="64" x2="45" y2="42" stroke="#D4C090" stroke-width="1"/>
+        <text x="45" y="36" text-anchor="middle" font-size="13" fill="#C41E3A">♥</text>
+        <text x="45" y="76" text-anchor="middle" font-family="'Dancing Script',cursive" font-size="10" fill="rgba(120,60,40,.6)">para vos ♡</text>
+      </svg>
+    </div>
+
+   </div>
+  </div>
+
+  <!-- LAYER 3: Lid -->
+  <svg class="layer" id="boxLid" viewBox="0 0 500 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="lg" cx="38%" cy="28%" r="72%">
+        <stop offset="0%"   stop-color="#E52042"/>
+        <stop offset="55%"  stop-color="#A81025"/>
+        <stop offset="100%" stop-color="#5C0010"/>
+      </radialGradient>
+      <linearGradient id="rb" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%"   stop-color="#F5E070"/>
+        <stop offset="42%"  stop-color="#C09020"/>
+        <stop offset="100%" stop-color="#F0D060"/>
+      </linearGradient>
+      <radialGradient id="bwg" cx="50%" cy="45%" r="58%">
+        <stop offset="0%"   stop-color="#F5E070"/>
+        <stop offset="100%" stop-color="#A87010"/>
+      </radialGradient>
+      <filter id="ns" x="-20%" y="-20%" width="150%" height="150%">
+        <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,.4)"/>
+      </filter>
+    </defs>
+
+    <!-- Heart fill + sheen + emboss + border -->
+    <path d="M 250 150 C 250 127,217 105,179 105 C 109 105,61 172,61 217
+             C 61 285,156 339,250 398 C 344 339,439 285,439 217
+             C 439 172,391 105,321 105 C 283 105,250 127,250 150 Z"
+          fill="url(#lg)"/>
+    <path d="M 250 150 C 250 127,217 105,179 105 C 109 105,61 172,61 217
+             C 61 285,156 339,250 398 C 344 339,439 285,439 217
+             C 439 172,391 105,321 105 C 283 105,250 127,250 150 Z"
+          fill="none" stroke="rgba(255,255,255,.08)" stroke-width="28" opacity=".4"/>
+    <path d="M 250 168 C 250 149,224 132,198 132 C 150 132,113 174,113 220
+             C 113 278,190 325,250 374 C 310 325,387 278,387 220
+             C 387 174,350 132,302 132 C 276 132,250 149,250 168 Z"
+          fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+    <path d="M 250 150 C 250 127,217 105,179 105 C 109 105,61 172,61 217
+             C 61 285,156 339,250 398 C 344 339,439 285,439 217
+             C 439 172,391 105,321 105 C 283 105,250 127,250 150 Z"
+          fill="none" stroke="url(#rb)" stroke-width="3"/>
+
+    <!-- Ribbon -->
+    <path d="M 237 105 L 237 398 L 263 398 L 263 105 Z" fill="url(#rb)" opacity=".82"/>
+    <path d="M 61 241 L 61 268 L 439 268 L 439 241 Z"   fill="url(#rb)" opacity=".82"/>
+
+    <!-- Bow -->
+    <ellipse cx="250" cy="254" rx="18" ry="18" fill="url(#bwg)"/>
+    <ellipse cx="250" cy="254" rx="18" ry="18" fill="none" stroke="#C09020" stroke-width="1.5"/>
+    <ellipse cx="250" cy="254" rx="8"  ry="8"  fill="#D4AF37" opacity=".75"/>
+    <path d="M 232 254 C 207 226,183 210,191 232 C 196 246,220 251,232 254 Z" fill="url(#rb)"/>
+    <path d="M 232 254 C 203 272,183 285,192 271 C 198 261,220 258,232 254 Z" fill="url(#rb)"/>
+    <path d="M 268 254 C 293 226,317 210,309 232 C 304 246,280 251,268 254 Z" fill="url(#rb)"/>
+    <path d="M 268 254 C 297 272,317 285,308 271 C 302 261,280 258,268 254 Z" fill="url(#rb)"/>
+
+    <!-- Sparkle dots -->
+    <circle cx="147" cy="178" r="3"   fill="rgba(212,175,55,.45)"/>
+    <circle cx="353" cy="178" r="3"   fill="rgba(212,175,55,.45)"/>
+    <circle cx="120" cy="294" r="2.5" fill="rgba(212,175,55,.3)"/>
+    <circle cx="380" cy="294" r="2.5" fill="rgba(212,175,55,.3)"/>
+    <circle cx="183" cy="360" r="2"   fill="rgba(212,175,55,.3)"/>
+    <circle cx="317" cy="360" r="2"   fill="rgba(212,175,55,.3)"/>
+
+    <!-- ══ NOTA CON ALFILER ══ -->
+    <g transform="translate(109,126) rotate(-7)" filter="url(#ns)">
+      <!-- Cuerpo del papel -->
+      <rect x="0" y="10" width="122" height="80" rx="2" fill="#FFFEF2"/>
+      <!-- Pliegue esquina -->
+      <path d="M 0 10 L 18 10 L 0 28 Z" fill="#EEEDC0" opacity=".8"/>
+      <!-- Líneas decorativas -->
+      <line x1="10" y1="38" x2="112" y2="38" stroke="rgba(160,148,60,.2)" stroke-width="1"/>
+      <line x1="10" y1="55" x2="112" y2="55" stroke="rgba(160,148,60,.2)" stroke-width="1"/>
+      <line x1="10" y1="72" x2="90"  y2="72" stroke="rgba(160,148,60,.2)" stroke-width="1"/>
+      <!-- Alfiler -->
+      <circle cx="61" cy="8"  r="10" fill="#9B1C1C"/>
+      <circle cx="61" cy="8"  r="7"  fill="#C0392B"/>
+      <circle cx="61" cy="8"  r="4"  fill="#E74C3C"/>
+      <circle cx="58" cy="5"  r="2"  fill="rgba(255,255,255,.55)"/>
+      <rect   x="59" y="14" width="4" height="13" rx="1" fill="#7B0000"/>
+      <!-- Texto -->
+      <text x="61" y="36" text-anchor="middle"
+        font-family="'Dancing Script',cursive" font-size="13.5" fill="#5C3A10" font-weight="600">Felices 14 meses,</text>
+      <text x="61" y="58" text-anchor="middle"
+        font-family="'Dancing Script',cursive" font-size="16"   fill="#8B0000" font-weight="700">mi amor</text>
+      <text x="61" y="78" text-anchor="middle"
+        font-family="'Dancing Script',cursive" font-size="13"   fill="#C41E3A">♡</text>
+    </g>
+
+  </svg>
+
+</div><!-- /box-wrap -->
+
+<!-- Date + hearts -->
+<div class="date-area">
+  <span class="hd hd-s">♡</span>
+  <span class="hd hd-l">♥</span>
+  <div class="date-txt">24-03-2025 / ∞</div>
+  <span class="hd hd-l">♥</span>
+  <span class="hd hd-s">♡</span>
+</div>
+
+<!-- Live timer -->
+<div class="timer-area">
+  <span class="timer-nums" id="timerNums">calculando...</span>
+  <span class="timer-suffix">compartiendo sonrisas con vos. ♡</span>
+</div>
+
+<p class="hint" id="hint">♡ hacé click para abrir ♡</p>
+</div><!-- /scene -->
+
+
+<!-- Modals -->
+<div class="backdrop" id="dbd" onclick="closeDesc()"></div>
+<div class="desc-card" id="dc">
+  <button class="mcls" onclick="closeDesc()">×</button>
+  <div class="dimg" id="di"></div>
+  <h3 id="dt"></h3>
+  <p  id="dp"></p>
+</div>
+
+<div class="backdrop" id="lbd" onclick="closeLetter()"></div>
+<div class="letter-modal" id="lm">
+  <button class="mcls" onclick="closeLetter()">×</button>
+  <h3>Para vos 💕</h3>
+  <p>Ya son 14 meses, 14 meses donde reímos, lloramos, nos caímos, nos levantamos, y todo eso lo hicimos siempre juntos.</p>
+  <p>Un periodo de tiempo donde nos amamos tanto, que nuestro amor hubiese dado vuelta el mundo 14 millones de veces infinito, donde nuestro amor hubiese acabado con el hambre mundial y hubiese terminado con la pobreza, donde nuestro amor hubiese hecho que las personas nos envidiaran, que nuestro amor se sienta desde kilómetros.</p>
+  <p>Esta fecha quiero recordar con vos todo lo lindo que pasamos, lo bueno que vivimos, las veces que lloramos por cosas que pasaron y que superamos, las peleas, las risas, los llantos, los momentos felices, cuando fuimos al mc por el año, cuando fuimos al parque de la memoria por primera vez y escuchábamos música en el camino, una fecha donde quiero recordarte todo eso y todo lo que te amo.</p>
+  <p class="final">TE AMO CELESTE, TE AMO MI BEBETITA TITITITA</p>
+  <p class="sign">— con todo mi amor</p>
+</div>
+
+
+<script>
+/* ── Floating hearts ── */
+(function(){
+  const c=document.getElementById('hc'),ch=['♥','♡','·','✦','✧','❤','♥','♡'];
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span');s.className='fh';
+    s.textContent=ch[Math.floor(Math.random()*ch.length)];
+    s.style.setProperty('--x',Math.random()*100+'%');
+    s.style.setProperty('--d',(6+Math.random()*11)+'s');
+    s.style.setProperty('--dl',(Math.random()*10)+'s');
+    c.appendChild(s);
+  }
+})();
+
+/* ── Open box ── */
+let opened=false;
+document.getElementById('bw').addEventListener('click',function(){
+  if(opened)return;opened=true;
+  this.classList.add('opened');
+  document.getElementById('hint').style.opacity='0';
+});
+
+/* ══════════════════════════════════════════════════
+   PHOTO DATA — descripciones completas de cada foto
+══════════════════════════════════════════════════ */
+const photoData = [
+  {
+    title: 'El día de mi cumpleaños nunca fue tan especial hasta que apareciste vos para hacerlo, hasta que apareciste vos para darme un cumpleaños feliz de verdad. Voy a estar eternamente agradecido a vos por eso.',
+    src:   'foto1.jpg',
+  },
+  {
+    title: 'Siempre que pueda, arrancadas, compradas, dibujadas o caseras, siempre que pueda voy a regalarte flores, porque veo como se te forma automáticamente esa sonrisa en el momento que recibís una por parte mía.',
+    src:   'foto2.jpg',
+  },
+  {
+    title: 'La primera vez que fuimos al Parque de la Memoria, estaba todo vacío y no podíamos creer lo hermoso que era, la felicidad tuya al ver el mar es algo que voy a tener siempre en la cabeza.',
+    src:   'foto3.jpg',
+  },
+  {
+    title: 'Y por último, tu cumpleaños. La fecha donde naciste y donde nació el amor de mi vida, la fecha donde mi destino se marcó antes de que yo naciera, y mi alma gemela ya estaba destinada a mí, una fecha más que importante, y una fecha en la que prometo hacerte feliz para siempre, al igual que en todas las fechas.',
+    src:   'foto4.jpg',
+  }
+];
+
+/* ══ PHOTO STACK — posiciones definidas ══ */
+const STACK_POS = [
+  /* pos 0 — top/visible */
+  { transform:'rotate(0deg) translate(0,0)',      opacity:'1',    zIndex:'4' },
+  /* pos 1 — segundo */
+  { transform:'rotate(3.5deg) translate(5px,6px)', opacity:'1',   zIndex:'3' },
+  /* pos 2 — tercero */
+  { transform:'rotate(-2.5deg) translate(-3px,11px)', opacity:'.82', zIndex:'2' },
+  /* pos 3 — oculto */
+  { transform:'rotate(1.5deg) translate(2px,15px)', opacity:'0',  zIndex:'1' },
+];
+
+let curIdx = 0;
+const N = photoData.length;
+const pcEls = [
+  document.getElementById('pc0'),
+  document.getElementById('pc1'),
+  document.getElementById('pc2'),
+  document.getElementById('pc3'),
+];
+
+/* Aplica posiciones visuales según curIdx */
+function applyPositions() {
+  pcEls.forEach((el, i) => {
+    const pos = (i - curIdx + N) % N;
+    const p = STACK_POS[pos];
+    el.style.transform = p.transform;
+    el.style.opacity   = p.opacity;
+    el.style.zIndex    = p.zIndex;
+  });
+  document.getElementById('stackCtr').textContent = `${curIdx + 1} / ${N}`;
+}
+applyPositions(); // init
+
+/* Navegar hacia adelante */
+function nextPhoto(e) {
+  e.stopPropagation();
+  if (!opened) return;
+  curIdx = (curIdx + 1) % N;
+  applyPositions();
+}
+
+/* Navegar hacia atrás */
+function prevPhoto(e) {
+  e.stopPropagation();
+  if (!opened) return;
+  curIdx = (curIdx - 1 + N) % N;
+  applyPositions();
+}
+
+/* Mostrar descripción de la foto actual al hacer tap en la foto */
+function showDesc(e) {
+  if (!opened) return;
+  const d = photoData[curIdx];
+  document.getElementById('di').innerHTML = `<img src="${d.src}" alt="">`;
+  document.getElementById('dt').textContent = d.title;
+  document.getElementById('dp').textContent = d.text;
+  sh('dbd'); sh('dc');
+}
+
+/* ── Alfajor ── */
+function showAlfajor() {
+  if (!opened) return;
+  document.getElementById('di').innerHTML = '🍪';
+  document.getElementById('dt').textContent = 'Un Rastita blanco 🤍 Porque sé que son tus favoritos. Cuando sea multimillonario te voy a comprar cientos de estos.';
+  sh('dbd'); sh('dc');
+}
+
+/* ── Carta ── */
+function showLetter(){ if(!opened)return; sh('lbd'); sh('lm'); }
+
+function closeDesc()  { hd('dbd'); hd('dc'); }
+function closeLetter(){ hd('lbd'); hd('lm'); }
+function sh(id){ document.getElementById(id).classList.add('show'); }
+function hd(id){ document.getElementById(id).classList.remove('show'); }
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeDesc(); closeLetter(); } });
+
+/* ══ CONTADOR EN TIEMPO REAL (desde 24-03-2025) ══ */
+const START = new Date(2025, 2, 24, 0, 0, 0);
+function updateTimer() {
+  const now = new Date();
+  let months = (now.getFullYear()-START.getFullYear())*12 + (now.getMonth()-START.getMonth());
+  const d0 = new Date(START); d0.setMonth(d0.getMonth()+months);
+  if (d0 > now){ months--; d0.setMonth(d0.getMonth()-1); }
+  const rem  = now - d0;
+  const days = Math.floor(rem/86400000);
+  const hrs  = Math.floor((rem%86400000)/3600000);
+  const mins = Math.floor((rem%3600000)/60000);
+  const secs = Math.floor((rem%60000)/1000);
+  const p = n => String(n).padStart(2,'0');
+  document.getElementById('timerNums').textContent =
+    `${months} meses, ${days} días, ${p(hrs)} hs, ${p(mins)} min y ${p(secs)} seg`;
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+</script>
+</body>
+</html>
